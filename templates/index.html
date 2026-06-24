@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klimadaten in deiner Nähe · DWD</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Wie verändert sich das Klima bei dir?</h1>
+    <p class="sub">Wetterdaten der nächstgelegenen DWD-Messstation – Hitzetage,
+      Tropennächte, Temperatur und Niederschlag im langjährigen Verlauf.</p>
+  </header>
+
+  <main>
+    <section id="locate-card" class="card">
+      <button id="locate-btn">📍 Meinen Standort verwenden</button>
+      <p class="hint">Oder eine Station wählen:
+        <select id="station-select"><option value="">– Station auswählen –</option></select>
+      </p>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section id="far-warning" class="warning hidden"></section>
+
+    <section id="station-card" class="card hidden">
+      <div class="station-head">
+        <div class="station-title">
+          <h2 id="station-name"></h2>
+          <button id="permalink-btn" type="button" title="Link zu dieser Station kopieren">🔗 Link kopieren</button>
+        </div>
+        <p id="station-meta" class="station-meta"></p>
+      </div>
+
+      <div class="period-grid" id="period-grid"></div>
+
+      <div class="chart-grid">
+        <figure class="chart-box"><figcaption>Hitzetage (≥ 30 °C) pro Jahr</figcaption>
+          <canvas id="chart-hot"></canvas></figure>
+        <figure class="chart-box"><figcaption>Tropennächte (≥ 20 °C) pro Jahr</figcaption>
+          <canvas id="chart-tropical"></canvas></figure>
+        <figure class="chart-box"><figcaption>Temperatur pro Jahr (°C)</figcaption>
+          <canvas id="chart-temp"></canvas></figure>
+        <figure class="chart-box"><figcaption>Jahresniederschlag (mm)</figcaption>
+          <canvas id="chart-precip"></canvas></figure>
+        <figure class="chart-box chart-wide" id="anomaly-box">
+          <figcaption>Temperaturabweichung vom Mittel <span id="anomaly-ref"></span> (°C)</figcaption>
+          <canvas id="chart-anomaly"></canvas></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Datenquelle: Deutscher Wetterdienst (DWD), Open Data · Nutzung gemäß GeoNutzV.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
